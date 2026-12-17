@@ -92,7 +92,7 @@ export default function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const { theme, setTheme } = useTheme()
-  const { data: session, isPending } = authClient.useSession()
+  const { data: session, isPending, refetch } = authClient.useSession()
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
@@ -125,6 +125,10 @@ export default function Navbar() {
       const { error } = await authClient.signOut()
       if (error) {
         throw new Error(error.message || "Logout failed")
+      }
+
+      if (typeof refetch === "function") {
+        await refetch()
       }
 
       setDropdownOpen(false)
@@ -211,7 +215,7 @@ export default function Navbar() {
             )}
           </button>
 
-          {sessionUser === undefined ? (
+          {isPending ? (
             <div className="h-9 w-28 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
           ) : !activeUser ? (
             <div className="flex items-center gap-2.5">
