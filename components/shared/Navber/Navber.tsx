@@ -1,5 +1,6 @@
 "use client"
 
+import { authClient } from "@/lib/auth-client"
 import {
   Activity,
   CalendarCheck,
@@ -14,6 +15,7 @@ import {
   X,
 } from "lucide-react"
 import { useTheme } from "next-themes"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useState } from "react"
@@ -29,10 +31,10 @@ export interface NavbarUser {
   avatarUrl?: string
 }
 
-interface NavbarProps {
-  user?: NavbarUser | null
-  onLogout?: () => Promise<void> | void
-}
+// interface NavbarProps {
+//   user?: NavbarUser | null
+//   onLogout?: () => Promise<void> | void
+// }
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -77,32 +79,52 @@ const ROLE_CONFIG: Record<
   },
 }
 
-export default function Navbar({ user = null, onLogout }: NavbarProps) {
+const VALID_ROLES: UserRole[] = ["admin", "operator", "patient"]
+
+function normalizeRole(rawRole?: string | null): UserRole {
+  if (rawRole && VALID_ROLES.includes(rawRole as UserRole)) {
+    return rawRole as UserRole
+  }
+  return "patient"
+}
+
+export default function Navbar() {
   const pathname = usePathname()
   const router = useRouter()
   const { theme, setTheme } = useTheme()
+  const { data: session, isPending } = authClient.useSession()
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [loggingOut, setLoggingOut] = useState(false)
 
+  const sessionUser = session?.user as
+    | {
+        id?: string
+        name?: string | null
+        email?: string | null
+        image?: string | null
+        role?: string | null
+      }
+    | undefined
+
+  const activeUser: NavbarUser | null = sessionUser?.id
+    ? {
+        id: sessionUser.id,
+        name: sessionUser.name || "CareSync User",
+        email: sessionUser.email || "",
+        role: normalizeRole(sessionUser.role),
+        avatarUrl: sessionUser.image || undefined,
+      }
+    : null
+
   const handleLogout = async () => {
     try {
       setLoggingOut(true)
 
-      if (onLogout) {
-        await onLogout()
-      } else {
-        const apiUrl =
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api"
-        await fetch(`${apiUrl}/auth/logout`, {
-          method: "POST",
-          credentials: "include",
-        }).catch(() => null)
-
-        if (typeof window !== "undefined") {
-          localStorage.removeItem("accessToken")
-        }
+      const { error } = await authClient.signOut()
+      if (error) {
+        throw new Error(error.message || "Logout failed")
       }
 
       setDropdownOpen(false)
@@ -117,9 +139,9 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
     }
   }
 
-  const roleInfo = user ? ROLE_CONFIG[user.role] : null
-  const initials = user?.name
-    ? user.name
+  const roleInfo = activeUser ? ROLE_CONFIG[activeUser.role] : null
+  const initials = activeUser?.name
+    ? activeUser.name
         .trim()
         .split(/\s+/)
         .map((part) => part[0])
@@ -189,7 +211,9 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
             )}
           </button>
 
-          {!user ? (
+          {sessionUser === undefined ? (
+            <div className="h-9 w-28 animate-pulse rounded-lg bg-slate-200 dark:bg-slate-800" />
+          ) : !activeUser ? (
             <div className="flex items-center gap-2.5">
               <Link
                 href="/login"
@@ -211,10 +235,12 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
                 onClick={() => setDropdownOpen((prev) => !prev)}
                 className="flex items-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 py-1 pr-3 pl-1.5 text-left transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
               >
-                {user.avatarUrl ? (
-                  <img
-                    src={user.avatarUrl}
-                    alt={user.name}
+                {activeUser.avatarUrl ? (
+                  <Image
+                    src={activeUser.avatarUrl}
+                    alt={activeUser.name}
+                    width={32}
+                    height={32}
                     className="h-8 w-8 rounded-full object-cover"
                   />
                 ) : (
@@ -225,7 +251,7 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
 
                 <div className="flex flex-col">
                   <span className="text-xs leading-tight font-semibold text-slate-900 dark:text-white">
-                    {user.name}
+                    {activeUser.name}
                   </span>
                   {roleInfo && (
                     <span
@@ -252,10 +278,10 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
                   <div className="absolute right-0 z-50 mt-2 w-60 rounded-xl border border-slate-200 bg-white py-2 shadow-lg dark:border-slate-800 dark:bg-slate-900">
                     <div className="border-b border-slate-100 px-4 py-2 dark:border-slate-800">
                       <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-                        {user.name}
+                        {activeUser.name}
                       </p>
                       <p className="truncate text-xs text-slate-500 dark:text-slate-400">
-                        {user.email}
+                        {activeUser.email}
                       </p>
                     </div>
 
@@ -353,7 +379,7 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
           </div>
 
           <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-800">
-            {!user ? (
+            {!activeUser ? (
               <div className="grid grid-cols-2 gap-2.5">
                 <Link
                   href="/login"
@@ -374,11 +400,13 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
               roleInfo && (
                 <div className="space-y-2">
                   <div className="flex items-center gap-3 px-2 py-1">
-                    {user.avatarUrl ? (
-                      <img
-                        src={user.avatarUrl}
-                        alt={user.name}
-                        className="h-9 w-9 rounded-full object-cover"
+                    {activeUser.avatarUrl ? (
+                      <Image
+                        src={activeUser.avatarUrl}
+                        alt={activeUser.name}
+                        width={32}
+                        height={32}
+                        className="h-8 w-8 rounded-full object-cover"
                       />
                     ) : (
                       <div className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white">
@@ -387,7 +415,7 @@ export default function Navbar({ user = null, onLogout }: NavbarProps) {
                     )}
                     <div>
                       <p className="text-sm font-semibold text-slate-900 dark:text-white">
-                        {user.name}
+                        {activeUser.name}
                       </p>
                       <span
                         className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${roleInfo.badgeClass}`}
