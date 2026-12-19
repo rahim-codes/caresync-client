@@ -122,7 +122,7 @@ export default function RegisterForm() {
             Create CareSync Account
           </CardTitle>
           <CardDescription className="text-xs">
-            Join as a Patient or Doctor / Operator to get started[cite: 3]
+            Join as a Patient or Doctor / Operator to get started
           </CardDescription>
         </CardHeader>
 
