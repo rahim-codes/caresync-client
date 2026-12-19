@@ -23,7 +23,7 @@ The other seeded doctors and patients use the same passwords (`Doctor@1234` / `P
 - Animated hero with doctor and city search, featured doctors from MongoDB, the six core departments, a four-step "How it works" section, live trust metrics and a testimonial slider
 - All Doctors catalog: keyword search plus department, city, fee range and consultation-mode filters, sorting and server-side pagination, all kept in the URL
 - Doctor profiles with reviews, a date picker over open slots and Stripe checkout
-- AI Health Assistant: symptom triage, urgency level, recommended department and matching specialists, with a medical disclaimer
+- AI Health Assistant (Google Gemini): symptom triage, urgency level, recommended department and matching specialists, with a medical disclaimer
 - About (vision, mission, advisory team, partner centers, clinical standards) and Contact (support ticket form, hotlines, 999 emergency, embedded map)
 - Light and dark theme
 

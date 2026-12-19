@@ -18,7 +18,7 @@ interface Triage {
   followUpQuestions: string[]
   specialists: Pick<Doctor, "_id" | "name" | "image" | "specialization" | "department" | "fee" | "rating" | "reviewCount" | "clinic" | "city" | "isVerified">[]
   disclaimer: string
-  source: "claude" | "rules"
+  source: "gemini" | "fallback"
 }
 interface Message { role: "user" | "assistant"; content: string; triage?: Triage }
 
