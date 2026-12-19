@@ -1,5 +1,6 @@
 "use client"
 
+import { clearApiToken } from "@/lib/api"
 import { authClient } from "@/lib/auth-client"
 import {
   Activity,
@@ -123,6 +124,7 @@ export default function Navbar() {
       setLoggingOut(true)
 
       const { error } = await authClient.signOut()
+      clearApiToken()
       if (error) {
         throw new Error(error.message || "Logout failed")
       }
