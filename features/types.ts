@@ -75,7 +75,14 @@ export interface Appointment {
   paymentStatus: "Paid" | "Unpaid" | "Refunded"
   attended?: boolean
   meetingLink?: string
-  prescription?: { diagnosis?: string }
+  clinic?: string
+  registrationNo?: string
+  doctorImage?: string
+  slotId?: string
+  transactionId?: string
+  cancelReason?: string
+  prescription?: Prescription
+  notes?: { text: string; attachmentUrl?: string; updatedAt?: string }
   review?: { rating: number; comment?: string; createdAt?: string }
 }
 
@@ -96,4 +103,40 @@ export interface OperatorAnalytics {
   openSlots: number
   todayQueue: number
   profileStatus: "missing" | "pending" | "approved" | "rejected"
+}
+
+export interface Medicine {
+  name: string
+  dosage: string
+  frequency: string
+  duration: string
+}
+
+export interface Prescription {
+  diagnosis?: string
+  medicines?: Medicine[]
+  tests?: string
+  advice?: string
+  followUpDate?: string
+  issuedAt?: string
+}
+
+export interface Payment {
+  _id: string
+  transactionId: string
+  appointmentId: string
+  patientName: string
+  patientEmail: string
+  doctorName: string
+  registrationNo?: string
+  department: string
+  amount: number
+  amountReceived?: number
+  currency: string
+  gateway: string
+  cardBrand?: string
+  status: "Paid" | "Unpaid" | "Failed" | "Cancelled" | "Refunded"
+  createdAt: string
+  paidAt?: string
+  refundedAt?: string
 }
