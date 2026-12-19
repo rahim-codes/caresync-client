@@ -2,7 +2,7 @@
 
 CareSync helps patients find verified specialists, book in-person or video consultations, pay online with Stripe and keep their prescriptions in one place. Doctors manage their schedule and patient queue, and admins verify licences and audit the platform.
 
-- **Live site:** https://caresync-health.vercel.app
+- **Live site:** https://caresync-client-orcin.vercel.app
 - **API repository:** https://github.com/rahim-codes/caresync-server
 
 ## Test accounts
