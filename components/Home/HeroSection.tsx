@@ -42,7 +42,7 @@ export default function HeroSection() {
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const params = new URLSearchParams()
-    if (specialty.trim()) params.set("specialty", specialty.trim())
+    if (specialty.trim()) params.set("q", specialty.trim())
     if (city.trim()) params.set("city", city.trim())
 
     const query = params.toString()
@@ -142,7 +142,7 @@ export default function HeroSection() {
                   type="button"
                   onClick={() =>
                     router.push(
-                      `/doctors?specialty=${encodeURIComponent(item)}&city=${encodeURIComponent(city)}`
+                      `/doctors?department=${encodeURIComponent(item)}&city=${encodeURIComponent(city)}`
                     )
                   }
                   className="rounded-full border border-slate-200 bg-white px-3 py-1 font-medium text-slate-700 transition hover:border-teal-600 hover:text-teal-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-teal-500 dark:hover:text-teal-300"

@@ -6,7 +6,7 @@ import Link from "next/link"
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "Find Specialists", href: "/doctors" },
-  { label: "Clinics & Departments", href: "/#departments" },
+  { label: "Clinics & Departments", href: "/departments" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "AI Health Assistant", href: "/ai-assistant" },
   { label: "About Us", href: "/about" },
