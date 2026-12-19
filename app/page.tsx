@@ -1,3 +1,9 @@
+import HeroSection from "@/components/Home/HeroSection"
+
 export default function Page() {
-  return <div className="flex min-h-svh p-6">health care</div>
+  return (
+    <div>
+      <HeroSection />
+    </div>
+  )
 }
