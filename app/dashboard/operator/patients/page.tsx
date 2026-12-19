@@ -1,5 +1,6 @@
 "use client"
 
+import ConsultationRecord from "@/components/dashboard/ConsultationRecord"
 import { EmptyState, ErrorNotice, PageHeader, Skeleton } from "@/components/dashboard/widgets"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -12,6 +13,7 @@ import { formatBDT, formatDate, formatTime, initials, todayDhaka } from "@/lib/f
 import {
   CheckCheck,
   ClipboardList,
+  FileText,
   History,
   Hospital,
   Loader2,
@@ -46,6 +48,7 @@ export default function OperatorPatientsPage() {
   const [status, setStatus] = useState<AppointmentStatus | "">("")
   const [busyId, setBusyId] = useState<string | null>(null)
   const [historyFor, setHistoryFor] = useState<Appointment | null>(null)
+  const [recordFor, setRecordFor] = useState<Appointment | null>(null)
 
   const date = dateFilter === "today" ? todayDhaka() : dateFilter === "custom" ? customDate : undefined
   const queue = useApi<Appointment[]>("/appointments/operator", { query: { date, status } })
@@ -209,6 +212,11 @@ export default function OperatorPatientsPage() {
                         <Video className="h-4 w-4" /> Join video
                       </a>
                     )}
+                    {a.status !== "Cancelled" && a.status !== "Pending" && (
+                      <Button variant="outline" size="lg" onClick={() => setRecordFor(a)}>
+                        <FileText /> {a.prescription?.diagnosis ? "Prescription & notes" : "Write prescription"}
+                      </Button>
+                    )}
                     <Button variant="ghost" size="lg" onClick={() => setHistoryFor(a)}>
                       <History /> Medical history
                     </Button>
@@ -219,6 +227,8 @@ export default function OperatorPatientsPage() {
           })}
         </ul>
       )}
+
+      <ConsultationRecord appointment={recordFor} onClose={() => setRecordFor(null)} onSaved={() => void queue.refetch()} />
 
       <Modal
         open={Boolean(historyFor)}
