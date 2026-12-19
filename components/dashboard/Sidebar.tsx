@@ -3,7 +3,15 @@
 import type { UserRole } from "@/features/auth/types/auth.types"
 import { cn } from "cn"
 import {
+  BadgeCheck,
   BarChart3,
+  Building2,
+  CalendarCheck,
+  CreditCard,
+  Heart,
+  LifeBuoy,
+  Receipt,
+  Users,
   CalendarClock,
   ClipboardList,
   IdCard,
@@ -19,7 +27,21 @@ interface NavItem {
   icon: LucideIcon
 }
 
-const NAV: Partial<Record<UserRole, NavItem[]>> = {
+const NAV: Record<UserRole, NavItem[]> = {
+  patient: [
+    { label: "My Appointments", href: "/dashboard/patient", icon: CalendarCheck },
+    { label: "Payment History", href: "/dashboard/patient/payments", icon: Receipt },
+    { label: "Saved Specialists", href: "/dashboard/patient/saved", icon: Heart },
+  ],
+  admin: [
+    { label: "Global Overview", href: "/dashboard/admin", icon: BarChart3 },
+    { label: "Doctor Verification", href: "/dashboard/admin/doctors", icon: BadgeCheck },
+    { label: "Users & Roles", href: "/dashboard/admin/users", icon: Users },
+    { label: "All Bookings", href: "/dashboard/admin/appointments", icon: CalendarCheck },
+    { label: "Transaction Audit", href: "/dashboard/admin/transactions", icon: CreditCard },
+    { label: "Departments", href: "/dashboard/admin/departments", icon: Building2 },
+    { label: "Support Tickets", href: "/dashboard/admin/tickets", icon: LifeBuoy },
+  ],
   operator: [
     { label: "Analytics & Earnings", href: "/dashboard/operator", icon: BarChart3 },
     { label: "Professional Profile", href: "/dashboard/operator/profile", icon: IdCard },
@@ -36,7 +58,7 @@ const ROLE_LABEL: Record<UserRole, string> = {
 
 export default function DashboardSidebar({ role, name }: { role: UserRole; name: string }) {
   const pathname = usePathname()
-  const items = NAV[role] ?? []
+  const items = NAV[role]
   const all = [...items, { label: "Profile Settings", href: "/dashboard/profile", icon: UserCog }]
 
   return (

@@ -60,7 +60,7 @@ const ROLE_CONFIG: Record<
     badgeClass:
       "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
     dashboardHref: "/dashboard/admin",
-    scheduleHref: "/dashboard/admin",
+    scheduleHref: "/dashboard/admin/appointments",
     scheduleLabel: "Manage Bookings",
   },
   operator: {
