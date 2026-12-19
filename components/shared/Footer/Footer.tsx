@@ -1,6 +1,7 @@
 "use client"
 
-import { Activity, Mail, MapPin, Phone, ShieldAlert } from "lucide-react"
+import LogoMark from "@/components/shared/LogoMark"
+import { Mail, MapPin, Phone, ShieldAlert } from "lucide-react"
 import Link from "next/link"
 
 const QUICK_LINKS = [
@@ -23,9 +24,7 @@ export default function Footer() {
           {/* 1. Brand Logo & Summary */}
           <div className="space-y-4 lg:col-span-1">
             <Link href="/" className="group inline-flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm transition-transform group-hover:scale-105">
-                <Activity className="h-5 w-5" />
-              </div>
+              <LogoMark className="shadow-sm transition-transform group-hover:scale-105" />
               <div className="flex flex-col leading-none">
                 <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   Care

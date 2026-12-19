@@ -1,9 +1,9 @@
 "use client"
 
+import LogoMark from "@/components/shared/LogoMark"
 import { clearApiToken } from "@/lib/api"
 import { authClient } from "@/lib/auth-client"
 import {
-  Activity,
   CalendarCheck,
   ChevronDown,
   LayoutDashboard,
@@ -161,9 +161,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* 1. Brand Identity */}
         <Link href="/" className="group flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm transition-transform group-hover:scale-105">
-            <Activity className="h-5 w-5" />
-          </div>
+          <LogoMark className="shadow-sm transition-transform group-hover:scale-105" />
           <div className="flex flex-col leading-none">
             <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
               Care<span className="text-teal-600 dark:text-teal-400">Sync</span>

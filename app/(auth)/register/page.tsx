@@ -1,5 +1,6 @@
 "use client"
 
+import LogoMark from "@/components/shared/LogoMark"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -13,7 +14,6 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { authClient } from "@/lib/auth-client"
 import {
-  Activity,
   HeartHandshake,
   Image as ImageIcon,
   Lock,
@@ -115,9 +115,7 @@ export default function RegisterForm() {
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-slate-50/70 px-4 py-10 dark:bg-slate-950">
       <Card className="w-full max-w-md border-slate-200/90 shadow-lg dark:border-slate-800">
         <CardHeader className="space-y-1.5 pb-4 text-center">
-          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
-            <Activity className="h-5 w-5" />
-          </div>
+          <LogoMark className="mx-auto shadow-sm" />
           <CardTitle className="text-xl font-bold tracking-tight">
             Create CareSync Account
           </CardTitle>
