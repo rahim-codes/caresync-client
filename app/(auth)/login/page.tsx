@@ -28,6 +28,12 @@ const ROLE_DASHBOARD: Record<UserRole, string> = {
   patient: "/dashboard/patient",
 }
 
+/** Same-origin path from ?redirect=, ignoring anything that could leave the site. */
+function safeRedirect(): string | null {
+  const r = new URLSearchParams(window.location.search).get("redirect")
+  return r && r.startsWith("/") && !r.startsWith("//") && !r.startsWith("/\\") ? r : null
+}
+
 export default function LoginForm() {
   const router = useRouter()
   const [loading, setLoading] = useState(false)
@@ -62,7 +68,7 @@ export default function LoginForm() {
       const role: UserRole =
         (data.user as { role?: UserRole } | undefined)?.role || "patient"
 
-      router.push(ROLE_DASHBOARD[role])
+      router.push(safeRedirect() ?? ROLE_DASHBOARD[role])
       router.refresh()
     } catch {
       toast.error("Unable to connect to server.")
@@ -76,7 +82,7 @@ export default function LoginForm() {
     try {
       const { error } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: `${window.location.origin}/dashboard/patient`,
+        callbackURL: `${window.location.origin}${safeRedirect() ?? "/dashboard"}`,
       })
 
       if (error) {
